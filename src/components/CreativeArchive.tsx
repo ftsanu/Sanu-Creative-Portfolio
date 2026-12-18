@@ -2,12 +2,16 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowLeft,
+  ArrowUpRight,
   Camera,
   ChevronLeft,
   ChevronRight,
+  Clapperboard,
   Film,
   Folder,
   Home,
+  Image as ImageIcon,
+  Instagram,
   Pause,
   Play,
   RotateCcw,
@@ -16,6 +20,7 @@ import {
 } from 'lucide-react';
 import {
   frames,
+  instagramContributions,
   otherWorks,
   SITE_CONFIG,
   snaps,
@@ -24,13 +29,18 @@ import {
 import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 import { PlaceholderReelCanvas } from './PlaceholderReelCanvas';
 
-type FolderKey = 'root' | 'otherWorks' | 'frames' | 'snaps';
+type FolderKey =
+  | 'root'
+  | 'otherWorks'
+  | 'instagramContributions'
+  | 'frames'
+  | 'snaps';
 
 interface FolderMeta {
   key: Exclude<FolderKey, 'root'>;
   name: string;
   description: string;
-  items: ArchiveMediaItem[];
+  itemCount: number;
   icon: typeof Film;
 }
 
@@ -39,21 +49,28 @@ const ARCHIVE_FOLDERS: FolderMeta[] = [
     key: 'otherWorks',
     name: 'other works',
     description: 'Additional edited cuts, experimental montages, and side timelines.',
-    items: otherWorks,
+    itemCount: otherWorks.length,
     icon: Video,
+  },
+  {
+    key: 'instagramContributions',
+    name: 'instagram contributions',
+    description: 'Selected collaborative Reels and posts published on partner Instagram pages.',
+    itemCount: instagramContributions.length,
+    icon: Instagram,
   },
   {
     key: 'frames',
     name: 'frames',
     description: 'Captured video footage, camera movement tests, and raw visual studies.',
-    items: frames,
+    itemCount: frames.length,
     icon: Film,
   },
   {
     key: 'snaps',
     name: 'snaps',
     description: 'Still photography, street geometry, and candid frames captured on location.',
-    items: snaps,
+    itemCount: snaps.length,
     icon: Camera,
   },
 ];
@@ -71,6 +88,7 @@ export function CreativeArchive() {
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
   const [activeSnapIndex, setActiveSnapIndex] = useState<number | null>(null);
+  const [failedContribThumbs, setFailedContribThumbs] = useState<Record<string, boolean>>({});
 
   const activeFolderMeta = ARCHIVE_FOLDERS.find((f) => f.key === currentFolder);
   const activeSnap =
@@ -276,8 +294,8 @@ export function CreativeArchive() {
             <div className="flex items-center gap-3">
               <span className="font-mono text-[10px] tracking-[0.16em] text-[#929292]">
                 {activeFolderMeta
-                  ? `${activeFolderMeta.items.length} ITEMS`
-                  : '3 FOLDERS'}
+                  ? `${activeFolderMeta.itemCount} ITEMS`
+                  : `${ARCHIVE_FOLDERS.length} FOLDERS`}
               </span>
               {currentFolder !== 'root' && (
                 <button
@@ -304,7 +322,7 @@ export function CreativeArchive() {
                   exit={prefersReduced ? undefined : { opacity: 0, y: -8, scale: 0.99 }}
                   transition={{ duration: 0.25 }}
                 >
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
                     {ARCHIVE_FOLDERS.map((folder, idx) => {
                       const Icon = folder.icon;
                       return (
@@ -314,11 +332,11 @@ export function CreativeArchive() {
                           onClick={() => navigateTo(folder.key)}
                           whileHover={prefersReduced ? undefined : { y: -4 }}
                           transition={{ duration: 0.22 }}
-                          className="group relative flex flex-col justify-between rounded-2xl border border-white/10 bg-[#141414] p-6 sm:p-7 text-left hover:border-[#F2D34F]/60 hover:bg-[#18181a] transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F2D34F]"
+                          className="group relative flex flex-col justify-between rounded-2xl border border-white/10 bg-[#141414] p-5 sm:p-6 text-left hover:border-[#F2D34F]/60 hover:bg-[#18181a] transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F2D34F]"
                         >
                           <div>
-                            <div className="flex items-center justify-between mb-8">
-                              <div className="relative flex h-14 w-14 items-center justify-center rounded-xl border border-[#F2D34F]/25 bg-[#F2D34F]/10 text-[#F2D34F] group-hover:bg-[#F2D34F] group-hover:text-[#0B0B0B] transition-colors">
+                            <div className="flex items-center justify-between mb-7">
+                              <div className="relative flex h-13 w-13 items-center justify-center rounded-xl border border-[#F2D34F]/25 bg-[#F2D34F]/10 text-[#F2D34F] group-hover:bg-[#F2D34F] group-hover:text-[#0B0B0B] transition-colors">
                                 <Folder className="h-6 w-6" />
                               </div>
                               <Icon className="h-4 w-4 text-[#929292] group-hover:text-[#F2D34F] transition-colors" />
@@ -327,7 +345,7 @@ export function CreativeArchive() {
                             <p className="font-mono text-[10px] tracking-[0.2em] text-[#929292]">
                               0{idx + 1} / FOLDER
                             </p>
-                            <h3 className="mt-1 font-display text-2xl font-bold tracking-tight text-[#F5F5F0] group-hover:text-[#F2D34F] transition-colors">
+                            <h3 className="mt-1 font-display text-xl sm:text-2xl leading-tight font-bold tracking-tight text-[#F5F5F0] group-hover:text-[#F2D34F] transition-colors">
                               {folder.name}
                             </h3>
                             <p className="mt-2.5 text-sm text-[#929292] leading-relaxed">
@@ -335,8 +353,8 @@ export function CreativeArchive() {
                             </p>
                           </div>
 
-                          <div className="mt-8 pt-4 border-t border-white/8 flex items-center justify-between font-mono text-[10px] tracking-[0.18em] text-[#929292] group-hover:text-[#F5F5F0]">
-                            <span>{folder.items.length} ITEMS</span>
+                          <div className="mt-7 pt-4 border-t border-white/8 flex items-center justify-between font-mono text-[10px] tracking-[0.18em] text-[#929292] group-hover:text-[#F5F5F0]">
+                            <span>{folder.itemCount} ITEMS</span>
                             <span className="text-[#F2D34F]">OPEN FOLDER →</span>
                           </div>
                         </motion.button>
@@ -372,8 +390,133 @@ export function CreativeArchive() {
                     </button>
                   </div>
 
-                  {/* Folder Items: Snaps Natural-Aspect Masonry, Mixed-Aspect Other Works Masonry, or 16:9 Frames Grid */}
-                  {currentFolder === 'snaps' ? (
+                  {/* Folder Items: Snaps Natural-Aspect Masonry, Mixed-Aspect Other Works Masonry, Instagram Contributions, or 16:9 Frames Grid */}
+                  {currentFolder === 'instagramContributions' ? (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                      {instagramContributions.map((item) => {
+                        const isPost = item.type === 'post';
+                        const showFallback =
+                          !item.thumbnail || Boolean(failedContribThumbs[item.id]);
+
+                        return (
+                          <a
+                            key={item.id}
+                            href={item.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={`${item.title} — Open on Instagram`}
+                            className={`group flex flex-col justify-between overflow-hidden rounded-xl border bg-[#141414] text-left transition-all duration-300 hover:-translate-y-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F2D34F] ${
+                              isPost
+                                ? 'border-[#F2D34F]/40 hover:border-[#F2D34F]'
+                                : 'border-white/12 hover:border-[#F2D34F]/55'
+                            }`}
+                          >
+                            {/* Media preview surface: 9:16 vertical reel frame vs 4:5 framed Instagram Post */}
+                            <div
+                              className={`relative aspect-[9/16] w-full overflow-hidden ${
+                                isPost
+                                  ? 'bg-[#09090a] flex items-center justify-center p-3'
+                                  : 'bg-black'
+                              }`}
+                            >
+                              {!showFallback ? (
+                                isPost ? (
+                                  <div className="relative aspect-[4/5] w-full overflow-hidden rounded-lg border border-[#F2D34F]/30 bg-black shadow-lg">
+                                    <img
+                                      src={item.thumbnail}
+                                      alt={`${item.title} preview`}
+                                      loading="lazy"
+                                      onError={() =>
+                                        setFailedContribThumbs((prev) => ({
+                                          ...prev,
+                                          [item.id]: true,
+                                        }))
+                                      }
+                                      className="h-full w-full object-cover object-[50%_40%] transition-transform duration-500 group-hover:scale-[1.03]"
+                                    />
+                                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent" />
+                                  </div>
+                                ) : (
+                                  <>
+                                    <img
+                                      src={item.thumbnail}
+                                      alt={`${item.title} preview`}
+                                      loading="lazy"
+                                      onError={() =>
+                                        setFailedContribThumbs((prev) => ({
+                                          ...prev,
+                                          [item.id]: true,
+                                        }))
+                                      }
+                                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                                    />
+                                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/25" />
+                                  </>
+                                )
+                              ) : (
+                                <div className="flex h-full w-full flex-col items-center justify-center bg-[#0B0B0B] p-6 text-center">
+                                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl border border-[#F2D34F]/35 bg-[#141414] text-[#F2D34F] mb-4">
+                                    <Instagram className="h-6 w-6" />
+                                  </div>
+                                  <span className="font-mono text-[10px] tracking-[0.2em] text-[#F2D34F]">
+                                    {isPost ? 'INSTAGRAM POST' : 'INSTAGRAM REEL'}
+                                  </span>
+                                  <p className="mt-2 font-mono text-xs text-[#929292]">
+                                    /{isPost ? 'p' : 'reel'}/{item.shortcode}
+                                  </p>
+                                  <span className="mt-4 inline-flex items-center gap-1 rounded-full border border-white/15 bg-[#141414] px-3 py-1 font-mono text-[10px] tracking-[0.14em] text-[#F5F5F0]">
+                                    OPEN ON INSTAGRAM
+                                    <ArrowUpRight className="h-3 w-3 text-[#F2D34F]" />
+                                  </span>
+                                </div>
+                              )}
+
+                              {/* Top badges distinguishing Reel vs Instagram Post */}
+                              <div className="pointer-events-none absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
+                                <span
+                                  className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 font-mono text-[9px] font-semibold tracking-[0.15em] ${
+                                    isPost
+                                      ? 'bg-[#F2D34F] text-[#0B0B0B]'
+                                      : 'border border-white/20 bg-[#0B0B0B]/85 text-[#F5F5F0] backdrop-blur-sm'
+                                  }`}
+                                >
+                                  {isPost ? (
+                                    <ImageIcon className="h-2.5 w-2.5" />
+                                  ) : (
+                                    <Clapperboard className="h-2.5 w-2.5 text-[#F2D34F]" />
+                                  )}
+                                  {isPost ? 'INSTAGRAM POST' : 'REEL'}
+                                </span>
+
+                                <span className="rounded-full border border-white/15 bg-[#0B0B0B]/85 px-2.5 py-0.5 font-mono text-[9px] tracking-[0.15em] text-[#F2D34F] backdrop-blur-sm">
+                                  {item.indexLabel}
+                                </span>
+                              </div>
+                            </div>
+
+                            {/* Card footer */}
+                            <div className="p-4 flex items-center justify-between gap-3 border-t border-white/8">
+                              <div className="min-w-0">
+                                <h4 className="font-display text-base font-bold text-[#F5F5F0] group-hover:text-[#F2D34F] transition-colors truncate">
+                                  {item.title}
+                                </h4>
+                                <p className="mt-0.5 inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.08em] text-[#929292] truncate max-w-full">
+                                  <Instagram className="h-3 w-3 shrink-0 text-[#F2D34F]/85" />
+                                  <span className="truncate">
+                                    /{isPost ? 'p' : 'reel'}/{item.shortcode}
+                                  </span>
+                                </p>
+                              </div>
+                              <span className="inline-flex items-center gap-1 font-mono text-[10px] tracking-[0.14em] text-[#F2D34F] shrink-0">
+                                OPEN
+                                <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                              </span>
+                            </div>
+                          </a>
+                        );
+                      })}
+                    </div>
+                  ) : currentFolder === 'snaps' ? (
                     <div className="columns-1 sm:columns-2 lg:columns-3 gap-5">
                       {snaps.map((snap, idx) => (
                         <button
@@ -459,7 +602,7 @@ export function CreativeArchive() {
                     </div>
                   ) : (
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                      {(activeFolderMeta?.items ?? []).map((item) => (
+                      {frames.map((item) => (
                         <button
                           key={item.id}
                           type="button"

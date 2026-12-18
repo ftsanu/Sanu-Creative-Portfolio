@@ -53,13 +53,11 @@ export interface SocialAccount {
   accountName: string;
   username: string;
   category: string;
+  period?: string;
   description: string;
-  contribution: string;
-  profilePicture: string;
-  thumbnails: string[];
+  initials: string;
+  profilePicture?: string;
   profileUrl: string;
-  isPlaceholder: boolean;
-  placeholderLabel: string;
 }
 
 export type ArchiveMediaType = 'video' | 'image';
@@ -75,6 +73,18 @@ export interface ArchiveMediaItem {
   aspectRatio: '16:9' | '9:16' | '4:5' | '3:2' | '1:1' | 'auto';
   isPlaceholder: boolean;
   placeholderLabel: string;
+}
+
+export type InstagramContributionType = 'reel' | 'post';
+
+export interface InstagramContributionItem {
+  id: string;
+  indexLabel: string;
+  title: string;
+  type: InstagramContributionType;
+  shortcode: string;
+  url: string;
+  thumbnail?: string;
 }
 
 export interface NavItem {
@@ -226,7 +236,7 @@ export const FILM_PROJECTS: FilmProject[] = [
     title: 'CINEMATIC EDIT 02',
     description: '16:9 widescreen edit — H.264 web master.',
     category: 'Cinematic Edit',
-    role: 'Shoot & Edit',
+    role: 'Edit',
     year: '2026',
     duration: '00:14',
     thumbnail: '/media/optimized/films/cinematic-edit-02-poster.webp',
@@ -240,7 +250,7 @@ export const FILM_PROJECTS: FilmProject[] = [
     title: 'CINEMATIC EDIT 03',
     description: '2:1 widescreen edit — H.264 web master.',
     category: 'Cinematic Edit',
-    role: 'Shoot & Edit',
+    role: 'Shoot',
     year: '2026',
     duration: '00:47',
     thumbnail: '/media/optimized/films/cinematic-edit-03-poster.webp',
@@ -344,64 +354,66 @@ export const VERTICAL_REELS: VerticalReel[] = [
 ];
 
 /**
- * PROFESSIONALLY MANAGED ACCOUNTS SHOWCASE
- * No invented follower counts or engagement metrics. Replace placeholder entries
- * with real accounts you have managed or contributed to.
+ * MANAGED INSTAGRAM ACCOUNTS
+ * Logically separated from personal accounts (@ft.sanuuu and @ft.none).
  */
 export const SOCIAL_ACCOUNTS: SocialAccount[] = [
   {
-    id: 'social-sanu',
-    accountName: 'Sanu Abraham',
-    username: '@ft.sanuuu',
-    category: 'Personal Creative & Visual Storytelling',
+    id: 'managed-capturing-the-story',
+    accountName: 'Capturing the Story',
+    username: '@capturing_the_story',
+    category: 'Photography & Videography',
     description:
-      'Personal visual journal showcasing cinematic reels, framing experiments, behind-the-scenes setups, and color-graded visual stories',
-    contribution: 'Concept Direction, Shooting, Editing, Color Grading & Publishing',
-    profilePicture: '/media/images/avatar-sanu.svg',
-    thumbnails: [
-      '/media/images/social-thumb-01.svg',
-      '/media/images/social-thumb-02.svg',
-      '/media/images/social-thumb-03.svg',
-    ],
-    profileUrl: 'https://www.instagram.com/ft.sanuuu/',
-    isPlaceholder: false,
-    placeholderLabel: 'PERSONAL ACCOUNT — REPLACE THUMBNAILS IN public/media/images/',
+      'A collaborative photography and videography page showcasing freelance projects, including engagement sessions, weddings, photoshoots, and other visual storytelling work.',
+    initials: 'CT',
+    profilePicture: '/media/images/ig-capturing-the-story.jpg',
+    profileUrl: 'https://www.instagram.com/capturing_the_story/',
   },
   {
-    id: 'social-slot-01',
-    accountName: 'Client / Brand Slot 01',
-    username: '@placeholder.brand.one',
-    category: 'Lifestyle & Hospitality Visuals (Placeholder)',
+    id: 'managed-csethetics',
+    accountName: 'Csethetics',
+    username: '@csethetics',
+    category: 'College Community',
     description:
-      'Placeholder editorial showcase for a brand Instagram account where visual consistency, rhythmic reels, and cohesive grid storytelling shape the identity.',
-    contribution: 'Reels Production, Editorial Pacing, Thumbnail Direction & Content Calendar',
-    profilePicture: '/media/images/avatar-placeholder-01.svg',
-    thumbnails: [
-      '/media/images/social-thumb-04.svg',
-      '/media/images/social-thumb-05.svg',
-      '/media/images/social-thumb-06.svg',
-    ],
-    profileUrl: 'https://www.instagram.com/ft.sanuuu/',
-    isPlaceholder: true,
-    placeholderLabel: 'PLACEHOLDER ACCOUNT SLOT 01 — EDIT IN src/data/portfolio.ts',
+      'College class social media page featuring campus life, student activities, class events, trips, outings, and shared college experiences.',
+    initials: 'CS',
+    profilePicture: '/media/images/ig-csethetics.jpg',
+    profileUrl: 'https://www.instagram.com/csethetics/',
   },
   {
-    id: 'social-slot-02',
-    accountName: 'Client / Creator Slot 02',
-    username: '@placeholder.studio.two',
-    category: 'Creative Culture & Events (Placeholder)',
+    id: 'managed-itihariet',
+    accountName: 'ITIHA RIET',
+    username: '@itihariet',
+    category: 'College Fest',
+    period: '2023–2026',
     description:
-      'Placeholder editorial showcase for an event or creator account focused on rapid recap edits, narrative hooks, and consistent post-production style.',
-    contribution: 'On-Site Shooting, Fast-Turnaround Event Edits & Visual Tone Guide',
-    profilePicture: '/media/images/avatar-placeholder-02.svg',
-    thumbnails: [
-      '/media/images/social-thumb-07.svg',
-      '/media/images/social-thumb-08.svg',
-      '/media/images/social-thumb-09.svg',
-    ],
-    profileUrl: 'https://www.instagram.com/ft.sanuuu/',
-    isPlaceholder: true,
-    placeholderLabel: 'PLACEHOLDER ACCOUNT SLOT 02 — EDIT IN src/data/portfolio.ts',
+      'College festival social media page showcasing event announcements, festival highlights, performances, activities, and memorable moments.',
+    initials: 'IR',
+    profilePicture: '/media/images/ig-itihariet.jpg',
+    profileUrl: 'https://www.instagram.com/itihariet/',
+  },
+  {
+    id: 'managed-tedxriet',
+    accountName: 'TEDxRIET',
+    username: '@tedxriet',
+    category: 'TEDx Event',
+    period: '2024–2026',
+    description:
+      'College TEDx event social media page featuring event updates, speaker highlights, promotional content, and key moments from the TEDx experience.',
+    initials: 'TX',
+    profilePicture: '/media/images/ig-tedxriet.jpg',
+    profileUrl: 'https://www.instagram.com/tedxriet/',
+  },
+  {
+    id: 'managed-csi-riet',
+    accountName: 'CSI RIET',
+    username: '@csi_riet',
+    category: 'Student Club & Technical Community',
+    description:
+      'College student club page showcasing club activities, events, debates, coding sessions, and other technical and extracurricular initiatives.',
+    initials: 'CR',
+    profilePicture: '/media/images/ig-csi-riet.jpg',
+    profileUrl: 'https://www.instagram.com/csi_riet/',
   },
 ];
 
@@ -412,7 +424,7 @@ export const SOCIAL_ACCOUNTS: SocialAccount[] = [
 export const otherWorks: ArchiveMediaItem[] = [
   {
     id: 'other-0104-1',
-    title: '0104 (1)',
+    title: 'SignLabannn😋',
     description: '16:9 landscape video (00:19).',
     thumbnail: '/media/optimized/archive/other-works/0104(1)-poster.webp',
     mediaPath: '/media/optimized/archive/other-works/0104(1).mp4',
@@ -423,7 +435,7 @@ export const otherWorks: ArchiveMediaItem[] = [
   },
   {
     id: 'other-0219',
-    title: '0219',
+    title: 'Cuteee😫',
     description: '16:9 landscape video (00:12).',
     thumbnail: '/media/optimized/archive/other-works/0219-poster.webp',
     mediaPath: '/media/optimized/archive/other-works/0219.mp4',
@@ -434,7 +446,7 @@ export const otherWorks: ArchiveMediaItem[] = [
   },
   {
     id: 'other-0625',
-    title: '0625',
+    title: '💗',
     description: '16:9 landscape video (00:17).',
     thumbnail: '/media/optimized/archive/other-works/0625-poster.webp',
     mediaPath: '/media/optimized/archive/other-works/0625.mp4',
@@ -445,7 +457,7 @@ export const otherWorks: ArchiveMediaItem[] = [
   },
   {
     id: 'other-0724',
-    title: '0724',
+    title: 'Bulletttt',
     description: '16:9 landscape video (00:29).',
     thumbnail: '/media/optimized/archive/other-works/0724-poster.webp',
     mediaPath: '/media/optimized/archive/other-works/0724.mp4',
@@ -456,7 +468,7 @@ export const otherWorks: ArchiveMediaItem[] = [
   },
   {
     id: 'other-college',
-    title: 'College',
+    title: 'Will We Meet Again?',
     description: '16:9 landscape video (01:49).',
     thumbnail: '/media/optimized/archive/other-works/college-poster.webp',
     mediaPath: '/media/optimized/archive/other-works/college.mp4',
@@ -478,7 +490,7 @@ export const otherWorks: ArchiveMediaItem[] = [
   },
   {
     id: 'other-fancyy',
-    title: 'Fancyy',
+    title: 'FancyDress😝',
     description: '9:16 portrait video (00:33).',
     thumbnail: '/media/optimized/archive/other-works/fancyy-poster.webp',
     mediaPath: '/media/optimized/archive/other-works/fancyy.mp4',
@@ -500,7 +512,7 @@ export const otherWorks: ArchiveMediaItem[] = [
   },
   {
     id: 'other-hmmm',
-    title: 'Hmmm',
+    title: '🩷',
     description: '16:9 landscape video (00:07).',
     thumbnail: '/media/optimized/archive/other-works/hmmm-poster.webp',
     mediaPath: '/media/optimized/archive/other-works/hmmm.mp4',
@@ -511,7 +523,7 @@ export const otherWorks: ArchiveMediaItem[] = [
   },
   {
     id: 'other-ivpromo',
-    title: 'Ivpromo',
+    title: 'IV-Promo🛄',
     description: '9:16 portrait video (01:41).',
     thumbnail: '/media/optimized/archive/other-works/ivpromo-poster.webp',
     mediaPath: '/media/optimized/archive/other-works/ivpromo.mp4',
@@ -522,7 +534,7 @@ export const otherWorks: ArchiveMediaItem[] = [
   },
   {
     id: 'other-ivv',
-    title: 'Ivv',
+    title: 'TripPromo',
     description: '16:9 landscape video (00:28).',
     thumbnail: '/media/optimized/archive/other-works/ivv-poster.webp',
     mediaPath: '/media/optimized/archive/other-works/ivv.mp4',
@@ -533,7 +545,7 @@ export const otherWorks: ArchiveMediaItem[] = [
   },
   {
     id: 'other-rbday',
-    title: 'Rbday',
+    title: 'Surprise🎂',
     description: '16:9 landscape video (01:05).',
     thumbnail: '/media/optimized/archive/other-works/rbday-poster.webp',
     mediaPath: '/media/optimized/archive/other-works/rbday.mp4',
@@ -544,7 +556,7 @@ export const otherWorks: ArchiveMediaItem[] = [
   },
   {
     id: 'other-reeel1',
-    title: 'Reeel 1',
+    title: 'Reeel',
     description: '9:16 portrait video (00:16).',
     thumbnail: '/media/optimized/archive/other-works/reeel1-poster.webp',
     mediaPath: '/media/optimized/archive/other-works/reeel1.mp4',
@@ -572,7 +584,7 @@ export const otherWorks: ArchiveMediaItem[] = [
 export const frames: ArchiveMediaItem[] = [
   {
     id: 'frame-20250727-185517',
-    title: '20250727 185517',
+    title: 'Beacheesss',
     description: '16:9 captured frame clip (00:07).',
     thumbnail: '/media/optimized/archive/frames/20250727_185517-poster.webp',
     mediaPath: '/media/optimized/archive/frames/20250727_185517.mp4',
@@ -583,7 +595,7 @@ export const frames: ArchiveMediaItem[] = [
   },
   {
     id: 'frame-20260207-154212',
-    title: '20260207 154212',
+    title: 'Vrooommm',
     description: '16:9 captured frame clip (00:06).',
     thumbnail: '/media/optimized/archive/frames/20260207_154212-poster.webp',
     mediaPath: '/media/optimized/archive/frames/20260207_154212.mp4',
@@ -594,7 +606,7 @@ export const frames: ArchiveMediaItem[] = [
   },
   {
     id: 'frame-20260207-162752',
-    title: '20260207 162752',
+    title: 'Drivebyyyy',
     description: '16:9 captured frame clip (00:08).',
     thumbnail: '/media/optimized/archive/frames/20260207_162752-poster.webp',
     mediaPath: '/media/optimized/archive/frames/20260207_162752.mp4',
@@ -605,9 +617,27 @@ export const frames: ArchiveMediaItem[] = [
   },
 ];
 
+const SNAP_DISPLAY_TITLES: Record<string, string> = {
+  'WhatsApp Image 2026 12 18 at 11.51.23 AM (1)': 'Feeling old📼',
+  'WhatsApp Image 2026 12 18 at 11.51.23 AM (2)': 'Childhood👶🏻',
+  'WhatsApp Image 2026 12 18 at 11.51.23 AM (3)': '🌼',
+  'WhatsApp Image 2026 12 18 at 11.51.23 AM': 'beachhh🏖️',
+  'WhatsApp Image 2026 12 18 at 11.51.24 AM': 'Diet Coke 🥤',
+  'WhatsApp Image 2026 12 18 at 11.51.26 AM': '🫶🏻',
+  'WhatsApp Image 2026 12 18 at 11.55.39 AM': '💐💗',
+  'WhatsApp Image 2026 12 18 at 11.55.40 AM (1)': 'moon over the stands',
+  'WhatsApp Image 2026 12 18 at 11.55.40 AM (2)': 'The 🐐',
+  'WhatsApp Image 2026 12 18 at 11.55.40 AM': 'Greatness',
+  'WhatsApp Image 2026 12 18 at 11.55.41 AM (1)': 'Us when?',
+  'WhatsApp Image 2026 12 18 at 11.55.41 AM (2)': '💛',
+  'WhatsApp Image 2026 12 18 at 11.55.41 AM (3)': '💗',
+  'WhatsApp Image 2026 12 18 at 11.55.41 AM': '💗😫',
+  'WhatsApp Image 2026 12 18 at 11.55.42 AM': 'scubaaa',
+};
+
 export const snaps: ArchiveMediaItem[] = detectedSnaps.map((entry) => ({
   id: entry.id,
-  title: entry.title,
+  title: SNAP_DISPLAY_TITLES[entry.title] ?? entry.title,
   alt: entry.alt,
   description: entry.filename,
   thumbnail: entry.src,
@@ -617,3 +647,72 @@ export const snaps: ArchiveMediaItem[] = detectedSnaps.map((entry) => ({
   isPlaceholder: false,
   placeholderLabel: '',
 }));
+
+/**
+ * instagramContributions: 7 curated Instagram Reels & Post links in exact order.
+ */
+export const instagramContributions: InstagramContributionItem[] = [
+  {
+    id: 'ig-contrib-01',
+    indexLabel: '01',
+    title: '01 — Reel',
+    type: 'reel',
+    shortcode: 'DT5ZGdfEkO4',
+    url: 'https://www.instagram.com/reel/DT5ZGdfEkO4/',
+    thumbnail: '/media/images/ig-contrib-01-DT5ZGdfEkO4.jpg',
+  },
+  {
+    id: 'ig-contrib-02',
+    indexLabel: '02',
+    title: '02 — Reel',
+    type: 'reel',
+    shortcode: 'DF7DClMy6RH',
+    url: 'https://www.instagram.com/reel/DF7DClMy6RH/',
+    thumbnail: '/media/images/ig-contrib-02-DF7DClMy6RH.jpg',
+  },
+  {
+    id: 'ig-contrib-03',
+    indexLabel: '03',
+    title: '03 — Reel',
+    type: 'reel',
+    shortcode: 'DFxzzQTS7rB',
+    url: 'https://www.instagram.com/reel/DFxzzQTS7rB/',
+    thumbnail: '/media/images/ig-contrib-03-DFxzzQTS7rB.jpg',
+  },
+  {
+    id: 'ig-contrib-04',
+    indexLabel: '04',
+    title: '04 — Instagram Post',
+    type: 'post',
+    shortcode: 'DFIYqFwyFou',
+    url: 'https://www.instagram.com/p/DFIYqFwyFou/',
+    thumbnail: '/media/images/ig-contrib-04-DFIYqFwyFou.jpg',
+  },
+  {
+    id: 'ig-contrib-05',
+    indexLabel: '05',
+    title: '05 — Reel',
+    type: 'reel',
+    shortcode: 'DNx7ZENQg2p',
+    url: 'https://www.instagram.com/reel/DNx7ZENQg2p/',
+    thumbnail: '/media/images/ig-contrib-05-DNx7ZENQg2p.jpg',
+  },
+  {
+    id: 'ig-contrib-06',
+    indexLabel: '06',
+    title: '06 — Reel',
+    type: 'reel',
+    shortcode: 'DH3YVNSt1g4',
+    url: 'https://www.instagram.com/reel/DH3YVNSt1g4/',
+    thumbnail: '/media/images/ig-contrib-06-DH3YVNSt1g4.jpg',
+  },
+  {
+    id: 'ig-contrib-07',
+    indexLabel: '07',
+    title: '07 — Reel',
+    type: 'reel',
+    shortcode: 'DFyCFRbMJ1M',
+    url: 'https://www.instagram.com/reel/DFyCFRbMJ1M/',
+    thumbnail: '/media/images/ig-contrib-07-DFyCFRbMJ1M.jpg',
+  },
+];

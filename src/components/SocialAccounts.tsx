@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, Instagram } from 'lucide-react';
 import {
@@ -9,6 +10,7 @@ import { usePrefersReducedMotion } from '../hooks/usePrefersReducedMotion';
 
 export function SocialAccounts() {
   const prefersReduced = usePrefersReducedMotion();
+  const [failedAvatars, setFailedAvatars] = useState<Record<string, boolean>>({});
 
   return (
     <section
@@ -96,118 +98,116 @@ export function SocialAccounts() {
           </div>
         </div>
 
-        {/* Logically Separated Subsection 2: Professionally Managed & Editorial Showcase */}
+        {/* Logically Separated Subsection 2: Managed Instagram Accounts */}
         <div className="pt-12">
-          <div className="flex flex-wrap items-center justify-between gap-3 mb-2">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-8">
             <div className="flex items-center gap-3">
               <span className="h-2 w-2 rounded-full bg-white/40" />
               <h3 className="font-mono text-xs tracking-[0.22em] text-[#F5F5F0]">
-                ACCOUNT MANAGEMENT &amp; VISUAL DIRECTION
+                MANAGED INSTAGRAM ACCOUNTS
               </h3>
             </div>
             <span className="font-mono text-[11px] tracking-[0.16em] text-[#929292]">
-              CURATED EDITORIAL SHOWCASE
+              COMMUNITY, FEST &amp; EVENT PAGES
             </span>
           </div>
 
-          <div className="divide-y divide-white/10">
-            {SOCIAL_ACCOUNTS.map((account, index) => (
-              <motion.article
-                key={account.id}
-                initial={prefersReduced ? false : { opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-70px' }}
-                transition={{ duration: 0.5, delay: index * 0.08 }}
-                className="py-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
-              >
-                {/* Left editorial identity column */}
-                <div className="lg:col-span-5 space-y-5">
-                  <div className="flex items-center gap-4">
-                    <img
-                      src={account.profilePicture}
-                      alt={`${account.accountName} profile`}
-                      loading="lazy"
-                      className="h-16 w-16 rounded-full border border-white/20 object-cover bg-[#141414]"
-                    />
-                    <div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-6">
+            {SOCIAL_ACCOUNTS.map((account, index) => {
+              const showFallback =
+                !account.profilePicture || Boolean(failedAvatars[account.id]);
+              const gridSpanClass =
+                index < 3
+                  ? 'lg:col-span-2'
+                  : index === SOCIAL_ACCOUNTS.length - 1
+                    ? 'md:col-span-2 lg:col-span-3'
+                    : 'lg:col-span-3';
+
+              return (
+                <motion.article
+                  key={account.id}
+                  initial={prefersReduced ? false : { opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, margin: '-70px' }}
+                  transition={{ duration: 0.45, delay: index * 0.08 }}
+                  whileHover={prefersReduced ? undefined : { y: -4 }}
+                  className={`group flex flex-col justify-between rounded-2xl border border-white/12 bg-[#141414] p-6 sm:p-7 hover:border-[#F2D34F]/55 transition-colors ${gridSpanClass}`}
+                >
+                  <div className="space-y-5">
+                    {/* Top index & optional period row */}
+                    <div className="flex items-center justify-between gap-3">
                       <div className="flex items-center gap-2">
                         <span className="font-mono text-xs text-[#F2D34F]">
                           0{index + 1}
                         </span>
                         <span className="text-white/20">/</span>
-                        <span className="font-mono text-[11px] tracking-[0.14em] text-[#929292]">
+                        <span className="font-mono text-[11px] tracking-[0.12em] text-[#929292]">
                           {account.username}
                         </span>
                       </div>
-                      <h4 className="font-display text-2xl sm:text-3xl font-bold text-[#F5F5F0] mt-0.5">
-                        {account.accountName}
-                      </h4>
+                      {account.period && (
+                        <span className="rounded-full border border-[#F2D34F]/35 bg-[#F2D34F]/10 px-2.5 py-0.5 font-mono text-[10px] tracking-[0.14em] text-[#F2D34F]">
+                          {account.period}
+                        </span>
+                      )}
                     </div>
-                  </div>
 
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded-full border border-white/15 bg-[#141414] px-3 py-1 font-mono text-[10px] tracking-[0.16em] text-[#F5F5F0]">
-                      {account.category.toUpperCase()}
-                    </span>
-                    {account.isPlaceholder && (
-                      <span className="rounded-full border border-[#F2D34F]/40 bg-[#F2D34F]/10 px-2.5 py-1 font-mono text-[10px] tracking-[0.14em] text-[#F2D34F]">
-                        EDITABLE SLOT
-                      </span>
-                    )}
-                  </div>
+                    {/* Profile avatar + account name + category */}
+                    <div className="flex items-center gap-4">
+                      {!showFallback ? (
+                        <img
+                          src={account.profilePicture}
+                          alt={`${account.accountName} profile picture`}
+                          loading="lazy"
+                          onError={() =>
+                            setFailedAvatars((prev) => ({
+                              ...prev,
+                              [account.id]: true,
+                            }))
+                          }
+                          className="h-16 w-16 shrink-0 rounded-full border border-white/20 object-cover bg-[#0B0B0B]"
+                        />
+                      ) : (
+                        <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-[#F2D34F]/40 bg-[#0B0B0B] font-display text-lg font-bold tracking-wider text-[#F5F5F0] group-hover:border-[#F2D34F] group-hover:text-[#F2D34F] transition-colors">
+                          {account.initials}
+                        </div>
+                      )}
 
-                  <p className="text-sm sm:text-base text-[#929292] leading-relaxed">
-                    {account.description}
-                  </p>
+                      <div className="min-w-0">
+                        <h4 className="font-display text-xl sm:text-2xl leading-tight font-bold text-[#F5F5F0] group-hover:text-[#F2D34F] transition-colors">
+                          {account.accountName}
+                        </h4>
+                        <span className="mt-1.5 inline-block rounded-full border border-white/15 bg-[#0B0B0B] px-3 py-0.5 font-mono text-[10px] tracking-[0.14em] text-[#929292]">
+                          {account.category.toUpperCase()}
+                        </span>
+                      </div>
+                    </div>
 
-                  <div className="border-l-2 border-[#F2D34F] pl-4">
-                    <span className="block font-mono text-[10px] tracking-[0.18em] text-[#929292]">
-                      MY CONTRIBUTION
-                    </span>
-                    <p className="mt-1 text-sm text-[#F5F5F0]">
-                      {account.contribution}
+                    {/* Neutral description */}
+                    <p className="text-sm leading-relaxed text-[#929292]">
+                      {account.description}
                     </p>
                   </div>
 
-                  <a
-                    href={account.profileUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-2.5 rounded-lg border border-white/20 px-4 py-2.5 font-mono text-[11px] tracking-[0.16em] text-[#F5F5F0] hover:border-[#F2D34F] hover:text-[#F2D34F] transition-colors"
-                  >
-                    <Instagram className="h-3.5 w-3.5" />
-                    OPEN INSTAGRAM PROFILE
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </a>
-                </div>
-
-                {/* Right 3-frame editorial content preview */}
-                <div className="lg:col-span-7">
-                  <div className="grid grid-cols-3 gap-3 sm:gap-4">
-                    {account.thumbnails.map((thumb, thumbIdx) => (
-                      <div
-                        key={`${account.id}-thumb-${thumbIdx}`}
-                        className="group relative aspect-[4/5] overflow-hidden rounded-xl border border-white/12 bg-[#141414]"
-                      >
-                        <img
-                          src={thumb}
-                          alt={`${account.accountName} selected post ${thumbIdx + 1}`}
-                          loading="lazy"
-                          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                        />
-                        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-                        <span className="pointer-events-none absolute bottom-2 left-2 font-mono text-[9px] tracking-[0.16em] text-[#F5F5F0]/80">
-                          0{thumbIdx + 1}
-                        </span>
-                      </div>
-                    ))}
+                  {/* Clickable Instagram link */}
+                  <div className="mt-6 pt-5 border-t border-white/10">
+                    <a
+                      href={account.profileUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`Open ${account.accountName} on Instagram`}
+                      className="inline-flex w-full items-center justify-between gap-3 rounded-xl border border-white/15 bg-[#0B0B0B] px-4 py-3 font-mono text-[11px] tracking-[0.16em] text-[#F5F5F0] group-hover:border-[#F2D34F]/50 hover:bg-[#F2D34F] hover:text-[#0B0B0B] transition-colors"
+                    >
+                      <span className="inline-flex items-center gap-2">
+                        <Instagram className="h-3.5 w-3.5" />
+                        VISIT INSTAGRAM
+                      </span>
+                      <ArrowUpRight className="h-4 w-4" />
+                    </a>
                   </div>
-                  <p className="mt-3 font-mono text-[10px] tracking-[0.14em] text-[#929292]">
-                    {account.placeholderLabel}
-                  </p>
-                </div>
-              </motion.article>
-            ))}
+                </motion.article>
+              );
+            })}
           </div>
         </div>
       </div>
