@@ -17,8 +17,11 @@ export interface FilmProject {
   isPlaceholder: boolean;
   placeholderLabel: string;
   beforeAfter?: {
-    beforeImage: string;
-    afterImage: string;
+    mode?: 'video' | 'image';
+    beforeMedia: string;
+    afterMedia: string;
+    beforePoster?: string;
+    afterPoster?: string;
     beforeLabel: string;
     afterLabel: string;
     caption: string;
@@ -224,11 +227,15 @@ export const FILM_PROJECTS: FilmProject[] = [
     isPlaceholder: false,
     placeholderLabel: '',
     beforeAfter: {
-      beforeImage: '/media/images/grade-before-log.svg',
-      afterImage: '/media/images/grade-after-final.svg',
-      beforeLabel: 'RAW LOG-C FOOTAGE',
-      afterLabel: 'FINAL CINEMATIC GRADE',
-      caption: 'Interactive color & contrast pass comparison — replace with before/after frame grabs.',
+      mode: 'video',
+      beforeMedia: '/media/optimized/breakdown/raw-original.mp4',
+      afterMedia: '/media/optimized/breakdown/color-graded.mp4',
+      beforePoster: '/media/optimized/breakdown/raw-original-poster.webp',
+      afterPoster: '/media/optimized/breakdown/color-graded-poster.webp',
+      beforeLabel: 'ORIGINAL / RAW',
+      afterLabel: 'COLOUR GRADED',
+      caption:
+        'A look at the original footage and the final colour grade, showcasing the visual transformation achieved through colour correction and grading.',
     },
   },
   {

@@ -134,12 +134,15 @@ export function CinematicProjects() {
           })}
         </div>
 
-        {/* Before & After editing / color comparison */}
+        {/* Synchronised Before & After colour grading comparison */}
         {featureWithBreakdown?.beforeAfter && (
           <div className="mt-12">
             <BeforeAfterSlider
-              beforeImage={featureWithBreakdown.beforeAfter.beforeImage}
-              afterImage={featureWithBreakdown.beforeAfter.afterImage}
+              mode={featureWithBreakdown.beforeAfter.mode}
+              beforeMedia={featureWithBreakdown.beforeAfter.beforeMedia}
+              afterMedia={featureWithBreakdown.beforeAfter.afterMedia}
+              beforePoster={featureWithBreakdown.beforeAfter.beforePoster}
+              afterPoster={featureWithBreakdown.beforeAfter.afterPoster}
               beforeLabel={featureWithBreakdown.beforeAfter.beforeLabel}
               afterLabel={featureWithBreakdown.beforeAfter.afterLabel}
               caption={featureWithBreakdown.beforeAfter.caption}
