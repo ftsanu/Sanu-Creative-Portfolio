@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="logsky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#696b70"/>
+      <stop offset="60%" stop-color="#7c7c80"/>
+      <stop offset="100%" stop-color="#535458"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#logsky)"/>
+  <circle cx="880" cy="240" r="140" fill="#9c9c9a" opacity="0.55"/>
+  <polygon points="0,720 0,480 260,390 520,460 820,330 1280,450 1280,720" fill="#46474a"/>
+  <rect x="190" y="340" width="90" height="280" fill="#525357"/>
+  <rect x="940" y="300" width="120" height="320" fill="#4a4b4f"/>
+  <rect x="36" y="36" width="1208" height="648" fill="none" stroke="#d4d4d8" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="58" y="72" fill="#e4e4e7" font-family="monospace" font-size="16" letter-spacing="3">FLAT LOG-C PROFILE (PLACEHOLDER)</text>
+  <text x="58" y="664" fill="#d4d4d8" font-family="monospace" font-size="14" letter-spacing="2">UNGRADED CAMERA RAW / LOW CONTRAST</text>
+</svg>

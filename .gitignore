@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Build outputs
+dist/
+dist-ssr/
+*.local
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Raw unoptimized source videos (kept locally; web-optimized copies live in public/media/optimized/)
+public/media/films/*.mp4
+public/media/reels/*.mp4
+public/media/archive/other-works/*.mp4
+public/media/archive/frames/*.mp4
+
+# Editor & OS artifacts
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+*.log

@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg-primary: #0b0b0b;
+  --color-bg-secondary: #141414;
+  --color-bg-elevated: #1b1b1b;
+  --color-text-primary: #f5f5f0;
+  --color-text-muted: #929292;
+  --color-accent: #f2d34f;
+  --color-border-subtle: rgba(245, 245, 240, 0.12);
+
+  --font-display: "Syne", sans-serif;
+  --font-serif: "Instrument Serif", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --font-arcade: "Press Start 2P", monospace;
+}
+
+:root {
+  color-scheme: dark;
+  background-color: #0b0b0b;
+  color: #f5f5f0;
+  font-family: var(--font-sans);
+}
+
+html {
+  background-color: #0b0b0b;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+}
+
+body {
+  background-color: #0b0b0b;
+  color: #f5f5f0;
+  overflow-x: hidden;
+  min-height: 100vh;
+}
+
+/* Subtle organic film grain overlay */
+.film-grain {
+  position: fixed;
+  inset: -50%;
+  width: 200%;
+  height: 200%;
+  pointer-events: none;
+  z-index: 45;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  animation: grainShift 8s steps(10) infinite;
+}
+
+@keyframes grainShift {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-2%, -3%); }
+  20% { transform: translate(3%, 2%); }
+  30% { transform: translate(-1%, 4%); }
+  40% { transform: translate(2%, -2%); }
+  50% { transform: translate(-3%, 1%); }
+  60% { transform: translate(4%, 3%); }
+  70% { transform: translate(-2%, -1%); }
+  80% { transform: translate(1%, -4%); }
+  90% { transform: translate(-1%, 2%); }
+}
+
+/* Cinematic vignette & scanline utilities */
+.cinematic-vignette {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(11, 11, 11, 0.15) 0%,
+    rgba(11, 11, 11, 0.68) 65%,
+    rgba(11, 11, 11, 0.96) 100%
+  );
+}
+
+.scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0px,
+    rgba(255, 255, 255, 0) 2px,
+    rgba(0, 0, 0, 0.18) 3px,
+    rgba(0, 0, 0, 0.18) 4px
+  );
+}
+
+/* Custom desktop scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b0b0b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(245, 245, 240, 0.2);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #f2d34f;
+}
+
+/* Hide scrollbars inside horizontal carousels when needed */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Reduced motion overrides */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .film-grain {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

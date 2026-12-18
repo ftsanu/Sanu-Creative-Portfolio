@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 1280" width="720" height="1280">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#09090b"/>
+      <stop offset="55%" stop-color="#121215"/>
+      <stop offset="100%" stop-color="#17171d"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#F2D34F" stop-opacity="0.28"/>
+      <stop offset="55%" stop-color="#F2D34F" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#F2D34F" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="streak" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F2D34F" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#F2D34F" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#F2D34F" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="720" height="1280" fill="url(#bg)"/>
+  <ellipse cx="446.4" cy="537.6" rx="251.99999999999997" ry="448" fill="url(#glow)"/>
+  <rect x="0" y="627" width="720" height="2" fill="url(#streak)"/>
+  <rect x="36" y="36" width="648" height="1208" fill="none" stroke="#F5F5F0" stroke-opacity="0.14" stroke-width="1"/>
+  <path d="M 36 72 L 36 36 L 72 36 M 648 36 L 684 36 L 684 72 M 36 1208 L 36 1244 L 72 1244 M 648 1244 L 684 1244 L 684 1208" fill="none" stroke="#F2D34F" stroke-width="2" stroke-opacity="0.78"/>
+  <line x1="346" y1="640" x2="374" y2="640" stroke="#F5F5F0" stroke-opacity="0.22" stroke-width="1"/>
+  <line x1="360" y1="626" x2="360" y2="654" stroke="#F5F5F0" stroke-opacity="0.22" stroke-width="1"/>
+  <circle cx="360" cy="640" r="42" fill="none" stroke="#F5F5F0" stroke-opacity="0.08" stroke-width="1" stroke-dasharray="4 6"/>
+  <text x="56" y="68" fill="#F2D34F" font-family="monospace" font-size="13" letter-spacing="3">PLACEHOLDER 9:16 REEL</text>
+  <text x="664" y="68" text-anchor="end" fill="#929292" font-family="monospace" font-size="13" letter-spacing="2">00:41</text>
+  <text x="56" y="1190" fill="#F5F5F0" font-family="sans-serif" font-weight="700" font-size="26" letter-spacing="2">SOUND FIRST</text>
+  <text x="56" y="1222" fill="#929292" font-family="monospace" font-size="14" letter-spacing="2">REEL SLOT 05 / 9:16</text>
+</svg>
