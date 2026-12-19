@@ -1,4 +1,5 @@
 import { MotionConfig } from 'framer-motion';
+import { Analytics } from '@vercel/analytics/react';
 import { CinematicProjects } from './components/CinematicProjects';
 import { Contact } from './components/Contact';
 import { CreativeArchive } from './components/CreativeArchive';
@@ -41,6 +42,7 @@ export default function App() {
         </main>
 
         <Footer />
+        <Analytics />
       </div>
     </MotionConfig>
   );
